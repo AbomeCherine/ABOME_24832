@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-Buddy - Create New Task</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .priority-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+        .priority-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        .calendar-dropdown {
+            position: absolute;
+            margin-top: 0.25rem;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            z-index: 50;
+            width: 280px;
+        }
+        .calendar-day {
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+        .calendar-day:hover {
+            background-color: #f3f4f6;
+        }
+        .calendar-day-selected {
+            background-color: #2563eb;
+            color: white;
+        }
+        .calendar-day-selected:hover {
+            background-color: #1d4ed8;
+        }
+        .calendar-header {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            padding: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header avec bouton retour -->
+        <div class="flex items-center gap-4 mb-6">
+            <button onclick="window.location.href='dashboard.html'" class="text-gray-600 hover:text-gray-900">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Create New Task</h1>
+                <p class="text-gray-600">Add a new task to your list.</p>
+            </div>
+        </div>
+
+        <!-- Formulaire de création -->
+        <div class="bg-white rounded-xl shadow-lg p-6">
+            <!-- Title -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                <input type="text" id="taskTitle" placeholder="Task title" class="input-field">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea id="taskDescription" rows="3" placeholder="Task description" class="input-field"></textarea>
+            </div>
+
+            <!-- Priority -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+                <select id="taskPriority" class="priority-select">
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM" selected>Medium</option>
+                    <option value="HIGH">High</option>
+                </select>
+            </div>
+
+            <!-- Due Date avec icône calendrier -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Due Date</label>
+                <div class="relative">
+                    <input type="text" id="dateInput" placeholder="dd-mm-yyyy" class="input-field pr-10" value="27-02-2026" readonly>
+                    <button type="button" id="calendarButton" class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600">
+                        <i class="far fa-calendar-alt text-xl"></i>
+                    </button>
+                    
+                    <!-- Calendrier (caché par défaut) -->
+                    <div id="calendar" class="calendar-dropdown hidden" style="width: 280px;">
+                        <!-- En-tête du calendrier -->
+                        <div class="flex items-center justify-between mb-4">
+                            <button class="text-gray-600 hover:text-gray-900" onclick="previousMonth()">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="font-semibold" id="currentMonthYear">February 2026</span>
+                            <button class="text-gray-600 hover:text-gray-900" onclick="nextMonth()">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Jours de la semaine -->
+                        <div class="grid grid-cols-7 gap-1 mb-2">
+                            <div class="calendar-header">Su</div>
+                            <div class="calendar-header">Mo</div>
+                            <div class="calendar-header">Tu</div>
+                            <div class="calendar-header">We</div>
+                            <div class="calendar-header">Th</div>
+                            <div class="calendar-header">Fr</div>
+                            <div class="calendar-header">Sa</div>
+                        </div>
+
+                        <!-- Jours du mois -->
+                        <div class="grid grid-cols-7 gap-1" id="calendarDays">
+                            <!-- Les jours seront générés par JavaScript -->
+                        </div>
+
+                        <!-- Boutons Clear et Today -->
+                        <div class="flex justify-between mt-4 pt-2 border-t border-gray-200">
+                            <button class="text-sm text-gray-600 hover:text-gray-900" onclick="clearDate()">Clear</button>
+                            <button class="text-sm text-blue-600 hover:text-blue-800" onclick="selectToday()">Today</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boutons Cancel et Create Task -->
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-200">
+                <button onclick="window.location.href='dashboard.html'" class="px-4 py-2 text-gray-600 hover:text-gray-900">
+                    Cancel
+                </button>
+                <button onclick="createTask()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+                    Create Task
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDate = new Date(2026, 1, 27); // 27 Février 2026
+        let selectedDate = new Date(2026, 1, 27);
+
+        // Fonction pour afficher/masquer le calendrier
+        document.getElementById('calendarButton').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const calendar = document.getElementById('calendar');
+            calendar.classList.toggle('hidden');
+            renderCalendar();
+        });
+
+        // Fermer le calendrier si on clique ailleurs
+        document.addEventListener('click', function(event) {
+            const calendar = document.getElementById('calendar');
+            const button = document.getElementById('calendarButton');
+            
+            if (!calendar.contains(event.target) && !button.contains(event.target)) {
+                calendar.classList.add('hidden');
+            }
+        });
+
+        // Fonction pour générer le calendrier de Février 2026
+        function renderCalendar() {
+            const year = 2026;
+            const month = 1; // Février (0-indexé: 0=Jan, 1=Fév)
+            
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            document.getElementById('currentMonthYear').textContent = `${monthNames[month]} ${year}`;
+            
+            // Calculer le premier jour du mois (0 = Dimanche, 1 = Lundi, etc.)
+            const firstDay = new Date(year, month, 1).getDay();
+            
+            // Nombre de jours dans le mois
+            const daysInMonth = 28; // Février 2026 a 28 jours
+            
+            let calendarHTML = '';
+            
+            // Jours vides avant le 1er du mois
+            for (let i = 0; i < firstDay; i++) {
+                calendarHTML += '<div class="calendar-day text-gray-300"></div>';
+            }
+            
+            // Jours du mois
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isSelected = (day === selectedDate.getDate() && month === selectedDate.getMonth() && year === selectedDate.getFullYear());
+                const selectedClass = isSelected ? 'calendar-day-selected' : '';
+                calendarHTML += `<div class="calendar-day ${selectedClass}" onclick="selectDate(${day})">${day}</div>`;
+            }
+            
+            document.getElementById('calendarDays').innerHTML = calendarHTML;
+        }
+
+        // Fonction pour sélectionner une date - FORMAT jj-mm-aaaa
+        function selectDate(day) {
+            selectedDate = new Date(2026, 1, day); // Février 2026
+            const month = String(selectedDate.getMonth() + 1).padStart(2, '0');
+            const dayFormatted = String(day).padStart(2, '0');
+            const year = selectedDate.getFullYear();
+            
+            // FORMAT jj-mm-aaaa
+            document.getElementById('dateInput').value = `${dayFormatted}-${month}-${year}`;
+            document.getElementById('calendar').classList.add('hidden');
+        }
+
+        // Fonction pour sélectionner la date du jour - FORMAT jj-mm-aaaa
+        function selectToday() {
+            const today = new Date();
+            const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
+            
+            selectedDate = today;
+            
+            // FORMAT jj-mm-aaaa
+            document.getElementById('dateInput').value = `${day}-${month}-${year}`;
+            document.getElementById('calendar').classList.add('hidden');
+        }
+
+        // Fonction pour effacer la date
+        function clearDate() {
+            document.getElementById('dateInput').value = 'dd-mm-yyyy';
+            document.getElementById('calendar').classList.add('hidden');
+        }
+
+        function previousMonth() {
+            // Rester en Février 2026 (pas de changement)
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            // Rester en Février 2026 (pas de changement)
+            renderCalendar();
+        }
+
+        // Fonction pour créer une tâche
+        function createTask() {
+            // Récupérer les valeurs du formulaire
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const priority = document.getElementById('taskPriority').value;
+            let dueDate = document.getElementById('dateInput').value;
+            
+            // Validation basique
+            if (!title || title === '') {
+                alert('Please enter a task title');
+                return;
+            }
+            
+            // Si pas de date valide, mettre la date du jour
+            if (dueDate === 'dd-mm-yyyy') {
+                const today = new Date();
+                const day = String(today.getDate()).padStart(2, '0');
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const year = today.getFullYear();
+                dueDate = `${day}-${month}-${year}`;
+            }
+            
+            // Récupérer les tâches existantes
+            let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            
+            // S'assurer que tasks est un tableau
+            if (!Array.isArray(tasks)) {
+                tasks = [];
+            }
+            
+            // Créer une nouvelle tâche
+            const newTask = {
+                id: Date.now(), // ID unique basé sur le timestamp
+                title: title,
+                description: description || 'No description',
+                priority: priority,
+                dueDate: dueDate, // Format jj-mm-aaaa
+                status: 'todo'
+            };
+            
+            // Ajouter la nouvelle tâche
+            tasks.push(newTask);
+            
+            // Sauvegarder dans localStorage
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            
+            // Message de confirmation
+            alert(`Task created successfully! You now have ${tasks.length} task(s)`);
+            
+            // Rediriger vers le dashboard
+            window.location.href = 'dashboard.html';
+        }
+
+        // Initialiser le calendrier
+        renderCalendar();
+    </script>
+</body>
+</html>

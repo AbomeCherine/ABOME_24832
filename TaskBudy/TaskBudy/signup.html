@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-Buddy - Create an account</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            padding: 0.625rem 0;
+        }
+        .btn-primary:hover {
+            background-color: rgba(59, 130, 246, 0.9);
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 0 2px #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Carte d'inscription -->
+    <div class="bg-white rounded-xl shadow-lg p-8 max-w-md w-full">
+        <!-- En-tête -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-10 h-10 bg-blue-600 rounded-md flex items-center justify-center text-white font-bold">
+                    T
+                </div>
+                <span class="text-2xl font-bold text-gray-900">Task-Buddy</span>
+            </div>
+            <h1 class="text-2xl font-bold mb-1">Create an account</h1>
+            <p class="text-gray-500">Get started with Task-Buddy today</p>
+        </div>
+
+        <!-- Formulaire d'inscription -->
+        <form id="signupForm" class="space-y-4">
+            <!-- Username -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                <input 
+                    type="text" 
+                    id="username"
+                    placeholder="johndoe"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+                <input 
+                    type="email" 
+                    id="email"
+                    placeholder="name@example.com"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <input 
+                    type="password" 
+                    id="password"
+                    placeholder="Password"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <!-- Confirm Password -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <!-- Message d'erreur -->
+            <div id="errorMessage" class="text-red-500 text-sm text-center hidden"></div>
+
+            <!-- Sign up button -->
+            <button type="submit" class="btn-primary">
+                Sign up
+            </button>
+
+            <!-- Lien vers connexion -->
+            <p class="text-sm text-center text-gray-500 pt-4">
+                Already have an account? 
+                <a href="login.html" class="text-blue-600 hover:underline">Sign in</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les valeurs
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Validation
+            if (!username || !email || !password || !confirmPassword) {
+                errorMessage.textContent = 'Please fill in all fields';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorMessage.textContent = 'Passwords do not match';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            if (password.length < 3) {
+                errorMessage.textContent = 'Password must be at least 3 characters';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            // Récupérer les utilisateurs existants
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Vérifier si l'email existe déjà
+            const existingUser = users.find(u => u.email === email);
+            if (existingUser) {
+                errorMessage.textContent = 'Email already exists';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            // Créer le nouvel utilisateur
+            const newUser = {
+                id: Date.now(),
+                username: username,
+                email: email,
+                password: password // Dans une vraie app, on hash le mot de passe
+            };
+            
+            // Ajouter l'utilisateur
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Connecter automatiquement l'utilisateur
+            localStorage.setItem('currentUser', JSON.stringify({
+                username: username,
+                email: email
+            }));
+            
+            // Message de succès
+            alert('Account created successfully! Welcome ' + username);
+            
+            // Rediriger vers le dashboard
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

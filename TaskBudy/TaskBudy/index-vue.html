@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-Buddy - Streamlined Task Management</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#6b7280',
+                        background: '#ffffff',
+                        foreground: '#0f172a',
+                        muted: '#6b7280',
+                        border: '#e2e8f0',
+                        surface: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: rgba(59, 130, 246, 0.9);
+        }
+        .btn-outline {
+            border: 1px solid #e2e8f0;
+            background-color: transparent;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+        .btn-outline:hover {
+            background-color: #f8fafc;
+        }
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="w-full py-4 px-6 flex items-center justify-between bg-background/80 backdrop-blur-md sticky top-0 z-50 border-b border-border">
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-primary rounded-md flex items-center justify-center text-white font-bold text-sm">
+                T
+            </div>
+            <span class="text-lg font-bold text-foreground">Task-Buddy</span>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="flex items-center gap-6">
+            <a href="#features" class="text-sm font-medium text-muted hover:text-foreground transition-colors hidden md:block">
+                Features
+            </a>
+            <a href="#about" class="text-sm font-medium text-muted hover:text-foreground transition-colors hidden md:block">
+                About
+            </a>
+            <!-- Bouton Login modifié pour pointer vers login.html -->
+            <a href="login.html" class="btn-primary btn-sm rounded-full px-6">
+                Login
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative px-6">
+        <div class="max-w-3xl mx-auto text-center py-24">
+            <!-- Version Badge -->
+            <div class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold border-transparent bg-secondary/10 text-secondary mb-6">
+                v1.0.0 Now Available
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-4xl font-extrabold tracking-tight lg:text-5xl mb-6">
+                Manage tasks with <span class="text-primary">clarity</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="text-xl text-muted mb-10 max-w-[600px] mx-auto">
+                A simple, accessible, and open-source task manager for students and educators.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <!-- Bouton Get Started modifié pour pointer vers login.html -->
+                <a href="login.html" class="btn-primary h-11 px-8 text-base inline-flex items-center justify-center">
+                    Get Started
+                </a>
+                <a href="#about" class="btn-outline h-11 px-8 text-base inline-flex items-center justify-center">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-surface border-t border-border">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Powerful Features</h2>
+                <p class="text-muted max-w-2xl mx-auto">
+                    Everything you need to stay organized and productive.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-primary/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Task Management</h3>
+                    <p class="text-muted">
+                        Create, organize, and track your tasks with ease. Set priorities, due dates, and mark them as done.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-secondary/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Smart Dashboard</h3>
+                    <p class="text-muted">
+                        Get a clear overview of your day with our smart dashboard. See upcoming, overdue, and today's tasks at a glance.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-2xl bg-background border border-border hover:border-pink-500/50 transition-colors group">
+                    <div class="w-12 h-12 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-500 mb-6 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Instant Updates</h3>
+                    <p class="text-muted">
+                        Powered by modern technology for lightning-fast interactivity. No page reloads or waiting times.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-background border-t border-border">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">About Task-Buddy</h2>
+            <p class="text-xl text-muted leading-relaxed">
+                Task-Buddy is an open-source education project designed to demonstrate modern web development practices. 
+                We prioritize accessibility and privacy, ensuring a tool that works for everyone.
+            </p>
+        </div>
+    </section>
+
+</body>
+</html>

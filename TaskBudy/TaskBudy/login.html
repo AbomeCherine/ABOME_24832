@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-Buddy - Connexion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            padding: 0.625rem 0;
+        }
+        .btn-primary:hover {
+            background-color: rgba(59, 130, 246, 0.9);
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+        }
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 0 1px rgb(59, 130, 246);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Carte de connexion -->
+    <div class="bg-white rounded-xl shadow-lg p-8 max-w-md w-full">
+        <!-- En-tête -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-10 h-10 bg-blue-600 rounded-md flex items-center justify-center text-white font-bold">
+                    T
+                </div>
+                <span class="text-2xl font-bold text-gray-900">Task-Buddy</span>
+            </div>
+            <h1 class="text-2xl font-bold mb-1">Sign in to your account</h1>
+            <p class="text-gray-500">Welcome back to Task-Buddy</p>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <form id="loginForm" class="space-y-4">
+            <!-- Email -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+                <input 
+                    type="email" 
+                    id="email"
+                    placeholder="name@example.com"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <input 
+                    type="password" 
+                    id="password"
+                    placeholder="Password"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <!-- Message d'erreur -->
+            <div id="errorMessage" class="text-red-500 text-sm text-center hidden"></div>
+
+            <!-- Sign in button -->
+            <button type="submit" class="btn-primary">
+                Sign in
+            </button>
+
+            <!-- Demo credentials -->
+            <p class="text-sm text-center text-gray-500">
+                Demo: student@taskbuddy.edu / 123
+            </p>
+
+            <!-- Sign up link -->
+            <p class="text-sm text-center text-gray-500 border-t border-gray-200 pt-4">
+                Don't have an account? 
+                <a href="signup.html" class="text-blue-600 hover:underline">Sign up</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Récupérer les utilisateurs
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+            // Compte demo par défaut
+            if (users.length === 0) {
+                users.push({
+                    id: 1,
+                    username: 'student',
+                    email: 'student@taskbuddy.edu',
+                    password: '123'
+                });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            // Vérifier les identifiants
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Connecter l'utilisateur
+                localStorage.setItem('currentUser', JSON.stringify({
+                    id: user.id,
+                    username: user.username,
+                    email: user.email
+                }));
+                
+                window.location.href = 'dashboard.html';
+            } else {
+                errorMessage.textContent = 'Invalid email or password';
+                errorMessage.classList.remove('hidden');
+                
+                setTimeout(function() {
+                    errorMessage.classList.add('hidden');
+                }, 3000);
+            }
+        });
+
+        // Optionnel : pré-remplir avec le compte demo
+        document.getElementById('email').value = 'student@taskbuddy.edu';
+        document.getElementById('password').value = '123';
+    </script>
+</body>
+</html>

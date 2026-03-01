@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task-Buddy - Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .priority-high {
+            color: #dc2626;
+            background-color: #fef2f2;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .priority-medium {
+            color: #ca8a04;
+            background-color: #fefce8;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .priority-low {
+            color: #16a34a;
+            background-color: #f0fdf4;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+        .status-select {
+            font-size: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            background-color: white;
+        }
+        .status-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 1px #3b82f6;
+        }
+        .task-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            transition: box-shadow 0.3s ease;
+        }
+        .task-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .task-card-overdue {
+            border-color: #fecaca;
+            background-color: #fef2f2;
+        }
+        .delete-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            color: #9ca3af;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .delete-btn:hover {
+            color: #dc2626;
+        }
+        .badge-today {
+            margin-left: 0.5rem;
+            font-size: 0.75rem;
+            background-color: #dbeafe;
+            color: #2563eb;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .badge-overdue {
+            margin-left: 0.5rem;
+            font-size: 0.75rem;
+            background-color: #fee2e2;
+            color: #dc2626;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white border-r border-gray-200 p-6">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 mb-8">
+                <div class="w-8 h-8 bg-blue-600 rounded-md flex items-center justify-center text-white font-bold">
+                    T
+                </div>
+                <span class="text-lg font-bold text-gray-900">Task-Buddy</span>
+            </div>
+
+            <!-- Dashboard Menu -->
+            <div class="mb-8">
+                <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Dashboard</h2>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2 text-gray-700 hover:text-blue-600 cursor-pointer sidebar-menu-item" onclick="filterTasks('all')">
+                        <i class="fas fa-columns w-5"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700 hover:text-blue-600 cursor-pointer sidebar-menu-item" onclick="filterTasks('todo')">
+                        <i class="fas fa-check-circle w-5"></i>
+                        <span>To Do</span>
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700 hover:text-blue-600 cursor-pointer sidebar-menu-item" onclick="filterTasks('progress')">
+                        <i class="fas fa-spinner w-5"></i>
+                        <span>In Progress</span>
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700 hover:text-blue-600 cursor-pointer sidebar-menu-item" onclick="filterTasks('done')">
+                        <i class="fas fa-check-double w-5"></i>
+                        <span>Completed</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Account Section -->
+            <div class="border-t border-gray-200 pt-6">
+                <h2 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">ACCOUNT</h2>
+                <div class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-gray-600"></i>
+                    </div>
+                    <span class="text-gray-700" id="usernameDisplay">student</span>
+                </div>
+                <button id="logoutBtn" class="flex items-center gap-2 text-gray-600 hover:text-red-600 w-full">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log out</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <div class="p-8">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-4 gap-4 mb-8">
+                    <!-- Today's Tasks -->
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-500">TODAY'S TASKS</span>
+                            <i class="fas fa-calendar-day text-blue-500"></i>
+                        </div>
+                        <div class="text-2xl font-bold" id="todayCount">0</div>
+                        <div class="text-xs text-gray-400">Due Today</div>
+                    </div>
+
+                    <!-- Upcoming -->
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-500">UPCOMING</span>
+                            <i class="fas fa-calendar-week text-green-500"></i>
+                        </div>
+                        <div class="text-2xl font-bold" id="upcomingCount">0</div>
+                        <div class="text-xs text-gray-400">Scheduled</div>
+                    </div>
+
+                    <!-- Overdue -->
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-500">OVERDUE</span>
+                            <i class="fas fa-exclamation-circle text-red-500"></i>
+                        </div>
+                        <div class="text-2xl font-bold" id="overdueCount">0</div>
+                        <div class="text-xs text-gray-400">Needs Attention</div>
+                    </div>
+
+                    <!-- Completion -->
+                    <div class="stat-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-500">COMPLETION</span>
+                            <i class="fas fa-chart-pie text-purple-500"></i>
+                        </div>
+                        <div class="text-2xl font-bold" id="completionPercent">0%</div>
+                        <div class="text-xs text-gray-400">of tasks done</div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Title avec bouton Create Task -->
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+                        <p class="text-gray-600">Here's a list of your tasks for this week.</p>
+                    </div>
+                    <button onclick="window.location.href='create-task.html'" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors">
+                        <i class="fas fa-plus"></i>
+                        Create Task
+                    </button>
+                </div>
+
+                <!-- Tasks Container -->
+                <div id="tasksContainer" class="space-y-6">
+                    <!-- Les tâches seront insérées ici par JavaScript -->
+                </div>
+
+                <!-- Double-click message -->
+                <p class="text-xs text-gray-400 mt-6 text-center">
+                    Double-click a card to share.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === DÉCONNEXION AUTOMATIQUE SI PAS CONNECTÉ ===
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            window.location.href = 'login.html';
+        }
+
+        // Afficher le nom d'utilisateur
+        if (currentUser) {
+            document.getElementById('usernameDisplay').textContent = currentUser.username;
+        }
+
+        // Récupérer les tâches du localStorage
+        let tasks = JSON.parse(localStorage.getItem('tasks')) || [
+            {
+                id: 1,
+                title: "Cooking class",
+                description: "To improve my skills and make more money",
+                priority: "MEDIUM",
+                dueDate: "27-02-2026",
+                status: "todo"
+            },
+            {
+                id: 2,
+                title: "Management Class",
+                description: "To teach self confidence and humbleness towards your team",
+                priority: "MEDIUM",
+                dueDate: "27-02-2026",
+                status: "todo"
+            },
+            {
+                id: 3,
+                title: "Projet en retard",
+                description: "Cette tâche est en retard",
+                priority: "HIGH",
+                dueDate: "15-02-2026",
+                status: "todo"
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Sauvegarder les tâches
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Fonction pour parser une date du format "jj-mm-aaaa"
+        function parseTaskDate(dateStr) {
+            if (!dateStr || dateStr === 'dd-mm-yyyy') return null;
+            
+            try {
+                const parts = dateStr.split('-');
+                if (parts.length === 3) {
+                    const day = parseInt(parts[0]);
+                    const month = parseInt(parts[1]) - 1;
+                    const year = parseInt(parts[2]);
+                    return new Date(year, month, day);
+                }
+                return null;
+            } catch (e) {
+                console.error('Error parsing date:', dateStr, e);
+                return null;
+            }
+        }
+
+        // Fonction pour formater une date en jj-mm-aaaa
+        function formatDate(date) {
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}-${month}-${year}`;
+        }
+
+        // Fonction pour mettre à jour les statistiques CORRIGÉE
+        function updateStats() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayStr = formatDate(today);
+            
+            let todayCount = 0;
+            let upcomingCount = 0;
+            let overdueCount = 0;
+            
+            tasks.forEach(task => {
+                // Ignorer les tâches complétées pour les compteurs
+                if (task.status === 'done') return;
+                
+                if (task.dueDate === todayStr) {
+                    todayCount++;
+                } else {
+                    const taskDate = parseTaskDate(task.dueDate);
+                    if (taskDate) {
+                        if (taskDate < today) {
+                            overdueCount++; // ✅ Les tâches en retard comptent ici
+                            console.log('Overdue task:', task.title, task.dueDate);
+                        } else if (taskDate > today) {
+                            upcomingCount++;
+                        }
+                    }
+                }
+            });
+            
+            const completedCount = tasks.filter(t => t.status === 'done').length;
+            const completionPercent = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
+
+            document.getElementById('todayCount').textContent = todayCount;
+            document.getElementById('upcomingCount').textContent = upcomingCount;
+            document.getElementById('overdueCount').textContent = overdueCount;
+            document.getElementById('completionPercent').textContent = completionPercent + '%';
+            
+            console.log('Stats:', { todayCount, upcomingCount, overdueCount });
+        }
+
+        // Fonction pour supprimer une tâche
+        function deleteTask(taskId) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                tasks = tasks.filter(task => task.id !== taskId);
+                saveTasks();
+                renderTasks();
+                updateStats();
+            }
+        }
+
+        // Fonction pour changer le statut d'une tâche
+        function changeTaskStatus(taskId, newStatus) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = newStatus;
+                saveTasks();
+                renderTasks();
+                updateStats();
+            }
+        }
+
+        // Fonction pour filtrer les tâches
+        function filterTasks(filter) {
+            currentFilter = filter;
+            renderTasks();
+        }
+
+        // Fonction pour afficher les tâches
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            
+            let filteredTasks = tasks;
+            if (currentFilter !== 'all') {
+                filteredTasks = tasks.filter(t => t.status === currentFilter);
+            }
+
+            const highTasks = filteredTasks.filter(t => t.priority === 'HIGH');
+            const mediumTasks = filteredTasks.filter(t => t.priority === 'MEDIUM');
+            const lowTasks = filteredTasks.filter(t => t.priority === 'LOW');
+
+            let html = '';
+
+            if (highTasks.length > 0) {
+                html += '<div><h2 class="text-xl font-bold text-gray-800 mb-3">HIGH</h2>';
+                highTasks.forEach(task => {
+                    html += renderTaskCard(task);
+                });
+                html += '</div>';
+            }
+
+            if (mediumTasks.length > 0) {
+                html += '<div><h2 class="text-xl font-bold text-gray-800 mb-3">MEDIUM</h2>';
+                mediumTasks.forEach(task => {
+                    html += renderTaskCard(task);
+                });
+                html += '</div>';
+            }
+
+            if (lowTasks.length > 0) {
+                html += '<div><h2 class="text-xl font-bold text-gray-800 mb-3">LOW</h2>';
+                lowTasks.forEach(task => {
+                    html += renderTaskCard(task);
+                });
+                html += '</div>';
+            }
+
+            if (filteredTasks.length === 0) {
+                html = '<p class="text-gray-500 text-center py-8">No tasks in this category</p>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Fonction pour générer une carte de tâche avec OVERDUE visible
+        function renderTaskCard(task) {
+            let priorityClass = 'priority-medium';
+            if (task.priority === 'HIGH') priorityClass = 'priority-high';
+            if (task.priority === 'LOW') priorityClass = 'priority-low';
+            
+            const selectedTodo = task.status === 'todo' ? 'selected' : '';
+            const selectedProgress = task.status === 'progress' ? 'selected' : '';
+            const selectedDone = task.status === 'done' ? 'selected' : '';
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayStr = formatDate(today);
+            
+            let isToday = (task.dueDate === todayStr);
+            let isOverdue = false;
+            
+            // Vérifier si la tâche est en retard (date passée et non complétée)
+            if (task.status !== 'done') {
+                const taskDate = parseTaskDate(task.dueDate);
+                if (taskDate) {
+                    isOverdue = taskDate < today && task.dueDate !== todayStr;
+                }
+            }
+
+            const overdueClass = isOverdue ? 'task-card-overdue' : '';
+
+            return `
+                <div class="task-card ${overdueClass}" ondblclick="alert('Share link copied for: ${task.title}')">
+                    <button onclick="deleteTask(${task.id})" class="delete-btn" title="Delete task">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+
+                    <div class="mb-2 flex items-center">
+                        <span class="${priorityClass}">${task.priority}</span>
+                        ${isToday ? '<span class="badge-today">Today</span>' : ''}
+                        ${isOverdue ? '<span class="badge-overdue">⚠️ Overdue</span>' : ''}
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">${task.title}</h3>
+                    <p class="text-gray-600 text-sm mb-3">${task.description}</p>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-medium text-xs text-gray-600">Due:</span>
+                            <span class="text-gray-500 text-xs ${isOverdue ? 'text-red-500 font-bold' : ''}">
+                                ${task.dueDate}
+                                ${isOverdue ? '⚠️' : ''}
+                            </span>
+                        </div>
+                        
+                        <div class="flex items-center gap-2">
+                            <select class="status-select" onchange="changeTaskStatus(${task.id}, this.value)">
+                                <option value="todo" ${selectedTodo}>To Do</option>
+                                <option value="progress" ${selectedProgress}>In Progress</option>
+                                <option value="done" ${selectedDone}>Done</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialisation
+        renderTasks();
+        updateStats();
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
