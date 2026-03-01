@@ -1,59 +1,122 @@
-# TaskBuddy ✓
+📘 Task-Buddy - Complete Documentation
+Welcome to Task-Buddy, a simple, intuitive, and modern task management application designed for students and educators.
 
-A simple and accessible task management application.
+📋 Table of Contents
+Project Overview
 
-## ✨ Features
+Features
 
-- ✅ **Create** tasks
-- ✅ **Read** task list
-- ✅ **Complete** tasks
-- ✅ **Delete** tasks
-- ✅ **Interactive** counter
-- ✅ **Clean design** like the mockup
+Project Structure
 
-## 🚀 Installation
+Installation & Setup
 
-```bash
-# Clone the project
-git clone https://github.com/your-username/taskbuddy.git
+User Guide
 
-# Install dependencies
-cd taskbuddy
-npm install
+Technical Details
 
-# Run the app
-npm run dev
-🛠️ Built with
-React
+Screenshots
 
-TypeScript
+Contributors
 
-Vite
+🎯 Project Overview
+Task-Buddy is a web-based task management application that allows users to:
 
-Pure CSS
+✅ Create, manage, and delete tasks
 
-📁 Structure
+📅 Organize tasks by priority (High, Medium, Low)
+
+🔍 Filter tasks by status (To Do, In Progress, Done)
+
+📊 View real-time statistics and analytics
+
+🔐 Secure user authentication
+
+📱 Responsive design for all devices
+
+Why Task-Buddy?
+Task-Buddy was built as an open-source educational project to demonstrate modern web development practices while providing a useful tool for daily task management. It prioritizes accessibility, simplicity, and privacy.
+
+✨ Features
+🔐 Authentication System
+User registration with validation
+
+Secure login/logout functionality
+
+Persistent sessions using localStorage
+
+Demo account for quick testing
+
+📊 Smart Dashboard
+Real-time statistics counters
+
+Today's tasks
+
+Upcoming tasks
+
+Overdue tasks
+
+Completion percentage
+
+Visual indicators for task status
+
+✅ Task Management
+Create tasks with:
+
+Title
+
+Description
+
+Priority level (High/Medium/Low)
+
+Due date (with interactive calendar picker)
+
+Edit task status (To Do → In Progress → Done)
+
+Delete tasks with confirmation
+
+Visual priority badges with color coding
+
+🎨 User Interface
+Clean, modern design with Tailwind CSS
+
+Responsive layout for mobile and desktop
+
+Interactive calendar component
+
+Smooth hover effects and transitions
+
+Overdue task highlighting (red background)
+
+"Today" and "Overdue" badges
+
+📱 Responsive Design
+Works seamlessly on:
+
+Desktop computers
+
+Tablets
+
+Mobile phones
+
+Adaptive sidebar navigation
+
+Touch-friendly interface
+
+📁 Project Structure
 text
-src/
-  ├── App.tsx        # Main component
-  ├── App.css        # Styles
-  └── main.tsx       # Entry point
-📝 How to use
-+ New Task → Show the form
+task-buddy/
+├── 📄 index-vue.html          # Landing page
+├── 📄 login.html              # Login page
+├── 📄 signup.html             # Registration page
+├── 📄 dashboard.html          # Main dashboard
+├── 📄 create-task.html        # Task creation form
+├── 📄 README.md               # Documentation
+└── 📁 assets/                 # (Optional) Images, icons, etc.
 
-Add Task → Add a new task
-
-Complete → Mark as done
-
-Delete → Remove a task
-
-Increase + → Increment counter
-
-♿ Accessibility
-Keyboard navigation
-
-Proper color contrast
-
-Semantic HTML
-
-Screen reader labels
+File Details
+File	Description
+index-vue.html	Landing page with hero section, features, and call-to-action
+login.html	User login form with demo credentials
+signup.html	New user registration with validation
+dashboard.html	Main application interface with task management
+create-task.html	Form for creating new tasks with calendar picker
